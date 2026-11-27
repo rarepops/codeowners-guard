@@ -214,6 +214,10 @@ The syntax check targets `ref`, while local checks target the checked-out workin
 - Tagged release artifacts include SHA-256 checksums and GitHub build-provenance attestations.
 - After publication, a read-only job compares npm and GitHub tarballs, verifies checksums and provenance against the release ref and commit, and smoke-tests the registry-installed CLI under Node.js 24.
 
+### Privacy
+
+Guard collects nothing and sends nothing to its developer. Its only network request is the `syntax` check to GitHub's API, and [PRIVACY.md](PRIVACY.md) lists what that sends, what Guard keeps (nothing), and a GDPR section.
+
 ### Performance
 
 - Tracked paths stream from `git ls-files -z`, avoiding a fixed child-process output buffer.
